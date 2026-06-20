@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<title>Booking | Wed Aura</title>
+	<link rel="icon" type="image/png" href="https://i.pinimg.com/474x/21/5c/9f/215c9f17eb16110bd7b8e418a0c5cdf3.jpg">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<style>
+	body {
+		font-family: Poppins;
+		background: #f9f5f9;
+		margin: 0;
+		padding-bottom: 140px;
+	}
+
+	/* ITEMS */
+	.item {
+		background: #fff;
+		margin: 15px;
+		padding: 15px;
+		border-radius: 16px;
+		display: flex;
+		gap: 15px;
+		box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+	}
+
+	.item img {
+		width: 90px;
+		height: 120px;
+		border-radius: 10px;
+		object-fit: cover;
+	}
+
+	.info {
+		flex: 1;
+		font-size: 14px;
+	}
+
+	.category {
+		font-size: 13px;
+		color: #800080;
+		font-weight: bold;
+	}
+
+	.price {
+		color: #c9184a;
+		font-weight: bold;
+	}
+
+	/* TOTAL */
+	.cart-total {
+		position: fixed;
+		bottom: 85px;
+		left: 50%;
+		transform: translateX(-50%);
+		background: #fff;
+		width: 90%;
+		max-width: 420px;
+		padding: 15px;
+		border-radius: 16px;
+		box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+		text-align: center;
+		font-size: 18px;
+		font-weight: bold;
+		color: #800080;
+	}
+
+	/* CONTINUE */
+	.continue {
+		position: fixed;
+		bottom: 20px;
+		left: 50%;
+		transform: translateX(-50%);
+		padding: 15px 55px;
+		border: none;
+		border-radius: 30px;
+		background: linear-gradient(90deg, #800080, #ff0000);
+		color: #fff;
+		font-weight: 700;
+		cursor: pointer;
+		font-size: 16px;
+	}
+
+	/* POPUP */
+	.popup-bg {
+		position: fixed;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		background: rgba(0, 0, 0, 0.6);
+		display: none;
+		justify-content: center;
+		align-items: center;
+		z-index: 999;
+	}
+
+	.popup {
+		background: #fff;
+		width: 95%;
+		max-width: 420px;
+		padding: 25px;
+		border-radius: 18px;
+		max-height: 90vh;
+		overflow-y: auto;
+		box-sizing: border-box;
+	}
+
+	.close {
+		text-align: right;
+		font-size: 22px;
+		cursor: pointer;
+		color: red;
+		font-weight: bold;
+	}
+
+	.popup input,
+	.popup select {
+		width: 100%;
+		padding: 10px;
+		margin-bottom: 12px;
+		border-radius: 10px;
+		border: 1px solid #ccc;
+		box-sizing: border-box;
+		font-size: 14px;
+	}
+
+	.error {
+		border: 2px solid red !important;
+	}
+
+	/* PAYMENT ALIGN */
+	.payment-row {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		padding: 8px 0;
+		font-size: 14px;
+	}
+
+	.place {
+		width: 100%;
+		padding: 14px;
+		background: #ff1744;
+		color: white;
+		border: none;
+		border-radius: 30px;
+		font-weight: bold;
+		cursor: not-allowed;
+		font-size: 16px;
+		margin-top: 10px;
+		opacity: .6;
+	}
+
+	.place.active {
+		cursor: pointer;
+		opacity: 1;
+	}
+	</style>
+</head>
+
+<body>
+	<h2 style="padding:20px;">📦 Booking Summary</h2>
+	<div id="items"></div>
+	<div class="cart-total"> Total Amount: ₹<span id="total">0</span>
+	</div>
+	<button class="continue" onclick="openPopup()">Continue ➡</button>
+	<div class="popup-bg" id="popupBg">
+		<div class="popup">
+			<div class="close" onclick="closePopup()">✖</div>
+			<h3 style="text-align:center;">Customer Details</h3>
+			<input type="text" id="name" placeholder="Customer Name">
+			<input type="email" id="email" placeholder="Email ID">
+			<input type="text" id="phone" placeholder="Phone Number">
+			<input type="text" id="address" placeholder="Address">
+			<input type="text" id="pin" placeholder="Pin Code">
+			<select id="state">
+				<option value="">Select State</option>
+				<option>Tamil Nadu</option>
+				<option>Kerala</option>
+				<option>Karnataka</option>
+				<option>Maharashtra</option>
+				<option>Delhi</option>
+				<option>Uttar Pradesh</option>
+			</select>
+			<select id="district">
+				<option value="">Select District</option>
+				<option>Chennai</option>
+				<option>Coimbatore</option>
+				<option>Madurai</option>
+				<option>Bangalore</option>
+				<option>Mumbai</option>
+				<option>Delhi</option>
+				<option>Trichy</option>
+			</select>
+			<h4>Payment Method</h4>
+			<div class="payment-row">
+				<label>Cash on Delivery</label>
+				<input type="radio" name="pay" value="cod">
+			</div>
+			<div class="payment-row">
+				<label>Online Payment</label>
+				<input type="radio" name="pay" value="online">
+			</div>
+			<button class="place" id="placeBtn" onclick="goLogin()"> 🛍 Place Order </button>
+		</div>
+	</div>
+	<script>
+	function goToPayment() {
+		window.location.href = "payment.html";
+	}
+	// LOGIN CHECK
+	if(localStorage.getItem("loggedIn") !== "true") {
+		window.location.href = "login.html";
+	}
+	let items = JSON.parse(localStorage.getItem("cart")) || [];
+	const box = document.getElementById("items");
+	const totalBox = document.getElementById("total");
+	const placeBtn = document.getElementById("placeBtn");
+
+	function render() {
+		let total = 0;
+		box.innerHTML = "";
+		if(!items || items.length === 0) {
+			box.innerHTML = "<p style='padding:20px'>No items found</p>";
+			totalBox.innerText = "0";
+			return;
+		}
+		items.forEach(d => {
+			let qty = d.qty || 1;
+			let price = Number(d.price || d.total || 0);
+			let sub = price * qty;
+			total += sub;
+			box.innerHTML += `
+      <div class="item">
+        <img src="${d.img || d.image || 'images/no-image.png'}">
+
+        <div class="info">
+          <div class="category">${d.category || "Service"}</div>
+          <b>${d.name}</b><br>
+          <span class="price">₹${price}</span><br>
+          Qty: ${qty}<br>
+          Subtotal: ₹${sub}
+        </div>
+      </div>`;
+		});
+		totalBox.innerText = total;
+	}
+
+	function openPopup() {
+		document.getElementById("popupBg").style.display = "flex";
+	}
+
+	function closePopup() {
+		document.getElementById("popupBg").style.display = "none";
+	}
+	const inputs = document.querySelectorAll("#name,#email,#phone,#address,#pin,#state,#district");
+	const radios = document.getElementsByName("pay");
+	document.querySelectorAll("input, select").forEach(el => {
+		el.addEventListener("input", validate);
+		el.addEventListener("change", validate);
+	});
+
+	function validate() {
+		let valid = true;
+		inputs.forEach(el => {
+			if(!el.value) {
+				el.classList.add("error");
+				valid = false;
+			} else {
+				el.classList.remove("error");
+			}
+		});
+		let paySelected = false;
+		radios.forEach(r => {
+			if(r.checked) paySelected = true;
+		});
+		if(!paySelected) valid = false;
+		if(valid) {
+			placeBtn.classList.add("active");
+			placeBtn.disabled = false;
+		} else {
+			placeBtn.classList.remove("active");
+			placeBtn.disabled = true;
+		}
+	}
+	placeBtn.disabled = true;
+	/* 🔥 SAVE DATA BEFORE LOGIN */
+	function goLogin() {
+		if(placeBtn.disabled) return;
+		// Items clean pannrom (important)
+		let cleanItems = items.map(d => ({
+			name: d.name,
+			price: Number(d.price || d.total || 0),
+			qty: d.qty || 1,
+			image: d.img || d.image || "",
+			category: d.category || "Service"
+		}));
+		// Total calculate pannrom
+		let finalTotal = 0;
+		cleanItems.forEach(i => {
+			finalTotal += i.price * i.qty;
+		});
+		const bookingData = {
+			name: document.getElementById("name").value,
+			email: document.getElementById("email").value,
+			phone: document.getElementById("phone").value,
+			address: document.getElementById("address").value,
+			pin: document.getElementById("pin").value,
+			state: document.getElementById("state").value,
+			district: document.getElementById("district").value,
+			paymentMethod: document.querySelector('input[name="pay"]:checked').value,
+			totalAmount: finalTotal,
+			items: cleanItems
+		};
+		localStorage.setItem("bookingDetails", JSON.stringify(bookingData));
+		window.location.href = "login.html";
+	}
+	render();
+	</script>
+</body>
+
+</html>

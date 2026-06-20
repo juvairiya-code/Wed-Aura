@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<title>Wedding Halls | Wed Aura</title>
+	<link rel="icon" type="image/png" href="https://i.pinimg.com/474x/21/5c/9f/215c9f17eb16110bd7b8e418a0c5cdf3.jpg">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+	<style>
+	* {
+		margin: 0;
+		padding: 0;
+		box-sizing: border-box;
+		font-family: Poppins, sans-serif;
+	}
+
+	body {
+		background: #f9f5f9
+	}
+
+	/* ===== INVITATION NAVBAR STYLE ===== */
+	nav {
+		background: linear-gradient(90deg, #800080, #ff0000);
+		color: #fff;
+		padding: 15px 30px;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+	}
+
+	.nav-left {
+		font-size: 22px;
+		font-weight: 900
+	}
+
+	.nav-right {
+		display: flex;
+		gap: 25px;
+		align-items: center
+	}
+
+	.nav-right a {
+		color: white;
+		text-decoration: none;
+		font-weight: 700;
+		cursor: pointer;
+		position: relative;
+	}
+
+	.badge {
+		position: absolute;
+		top: -8px;
+		right: -12px;
+		background: red;
+		color: #fff;
+		font-size: 11px;
+		width: 20px;
+		height: 20px;
+		border-radius: 50%;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		font-weight: 700;
+	}
+
+	.service-btn {
+		background: rgba(255, 255, 255, .25);
+		padding: 6px 14px;
+		border-radius: 20px;
+	}
+
+	/* SERVICES DROPDOWN */
+	.services-box {
+		display: none;
+		background: #fff;
+		padding: 15px;
+		position: absolute;
+		top: 65px;
+		right: 30px;
+		width: 280px;
+		border-radius: 12px;
+		box-shadow: 0 0 20px rgba(0, 0, 0, .2);
+		z-index: 99;
+	}
+
+	.services-box h4 {
+		text-align: center;
+		color: #800080;
+		margin-bottom: 10px;
+	}
+
+	.service-item {
+		padding: 8px;
+		border-radius: 8px;
+		cursor: pointer;
+	}
+
+	.service-item:hover {
+		background: linear-gradient(90deg, #800080, #ff0000);
+		color: #fff;
+	}
+
+	/* ===== CART ICON DARK ===== */
+	.nav-right a:last-child {
+		color: #000;
+	}
+
+	/* ===== CART COUNT BUBBLE WHITE ===== */
+	.badge {
+		background: #fff;
+		color: #000;
+		border: 2px solid red;
+	}
+
+	/* ===== GRID ===== */
+	.container {
+		padding: 30px;
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+		gap: 25px;
+	}
+
+	.hall {
+		background: #fff;
+		border-radius: 15px;
+		box-shadow: 0 0 15px rgba(0, 0, 0, .15);
+		overflow: hidden;
+		cursor: pointer;
+	}
+
+	.hall img {
+		width: 100%;
+		height: 220px;
+		object-fit: cover
+	}
+
+	.info {
+		padding: 12px
+	}
+
+	.info h3 {
+		margin: 0
+	}
+
+	.info p {
+		margin: 4px 0;
+		color: #555
+	}
+
+	.price {
+		color: #800080;
+		font-weight: bold
+	}
+
+	/* ===== POPUP ===== */
+	.popup {
+		position: fixed;
+		inset: 0;
+		background: rgba(0, 0, 0, .6);
+		display: none;
+		justify-content: center;
+		align-items: center;
+		z-index: 999;
+	}
+
+	.popup-box {
+		background: #fff;
+		width: 95%;
+		max-width: 1100px;
+		border-radius: 15px;
+		padding: 20px;
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 20px;
+		position: relative;
+	}
+
+	.close {
+		position: absolute;
+		top: 10px;
+		right: 15px;
+		font-size: 22px;
+		cursor: pointer
+	}
+
+	.main-img {
+		width: 100%;
+		height: 320px;
+		object-fit: cover;
+		border-radius: 10px;
+	}
+
+	.sub {
+		display: flex;
+		gap: 10px;
+		margin-top: 10px
+	}
+
+	.sub img {
+		width: 90px;
+		height: 70px;
+		object-fit: cover;
+		border-radius: 6px;
+		cursor: pointer;
+		border: 2px solid #ddd;
+	}
+
+	.sub img:hover {
+		border-color: #800080
+	}
+
+	/* ===== DETAILS ===== */
+	.details h2 {
+		margin: 0
+	}
+
+	.details p {
+		margin: 6px 0;
+		color: #444
+	}
+
+	.box {
+		background: #f2e6f7;
+		padding: 10px;
+		border-radius: 10px;
+		margin-top: 10px;
+	}
+
+	label {
+		font-weight: bold;
+		margin-top: 10px;
+		display: block
+	}
+
+	select {
+		width: 100%;
+		padding: 7px;
+		margin-top: 4px
+	}
+
+	.total {
+		margin-top: 12px;
+		font-size: 20px;
+		font-weight: 900;
+		color: #800080;
+	}
+
+	.rating span {
+		font-size: 26px;
+		color: #ccc;
+		cursor: pointer
+	}
+
+	.rating span.active {
+		color: gold
+	}
+
+	.btns {
+		display: flex;
+		gap: 10px;
+		margin-top: 15px
+	}
+
+	.btn {
+		flex: 1;
+		padding: 12px;
+		border: none;
+		border-radius: 25px;
+		background: linear-gradient(90deg, #800080, #ff0000);
+		color: #fff;
+		font-size: 15px;
+		cursor: pointer;
+	}
+	</style>
+</head>
+
+<body>
+	<!-- ===== INVITATION NAVBAR ===== -->
+	<nav>
+		<div class="nav-left">WED AURA - Halls</div>
+		<div class="nav-right">
+			<a href="index.html">Home</a>
+			<a class="service-btn" onclick="toggleServices()">Services ▼</a>
+			<a href="cart.html">🛒 <span class="badge" id="cartCount">0</span></a>
+		</div>
+	</nav>
+	<div class="services-box" id="services">
+		<h4>OUR SERVICES</h4>
+		<div class="service-item" onclick="go('dress.html')">👗 Dresses</div>
+		<div class="service-item" onclick="go('accessories.html')">💍 Accessories</div>
+		<div class="service-item" onclick="go('decoration.html')">🎀 Decorations</div>
+		<div class="service-item" onclick="go('flowers.html')">🌸 Flowers</div>
+		<div class="service-item" onclick="go('halls.html')">🏰 Halls</div>
+		<div class="service-item" onclick="go('makeup.html')">💄 Makeup</div>
+		<div class="service-item" onclick="go('mehandhi.html')">✋ Mehandhi</div>
+		<div class="service-item" onclick="go('catering.html')">🍽 Catering</div>
+		<div class="service-item" onclick="go('invitation.html')">💌 Invitations</div>
+		<div class="service-item" onclick="go('photographer.html')">📸 Photographer</div>
+		<div class="service-item" onclick="go('booking.html')">📅 Booking / Payment</div>
+	</div>
+	<!-- ===== HALL GRID ===== -->
+	<div class="container" id="hallGrid"></div>
+	<!-- ===== POPUP (UNCHANGED) ===== -->
+	<div class="popup" id="popup">
+		<div class="popup-box">
+			<div class="close" onclick="popup.style.display='none'">✖</div>
+			<div>
+				<img id="mainImg" class="main-img">
+				<div class="sub" id="subImgs"></div>
+			</div>
+			<div class="details">
+				<h2 id="hallName"></h2>
+				<p>📍 <span id="district"></span></p>
+				<p id="address"></p>
+				<label>AC / Non-AC</label>
+				<select id="ac" onchange="calc()">
+					<option value="0">Non-AC (₹0)</option>
+					<option value="20000">AC (+₹20,000)</option>
+				</select>
+				<label>No of Days</label>
+				<select id="days" onchange="calc()">
+					<option value="1">1 Day</option>
+					<option value="2">2 Days</option>
+					<option value="3">3 Days</option>
+				</select>
+				<div class="total">Total : ₹<span id="total"></span></div>
+				<div class="box">
+					<i class="fa fa-users"></i> Seating : <span id="capacity"></span><br>
+					<i class="fa fa-car"></i> Parking : <span id="parking"></span><br>
+					<i class="fa fa-briefcase"></i> Experience : <span id="experience"></span> Years<br>
+					<i class="fa fa-chart-line"></i> Rating : <span id="ratingPercent"></span>%
+				</div>
+				<div class="rating" id="rating">
+					<span onclick="rate(1)">★</span>
+					<span onclick="rate(2)">★</span>
+					<span onclick="rate(3)">★</span>
+					<span onclick="rate(4)">★</span>
+					<span onclick="rate(5)">★</span>
+				</div>
+				<div class="box">
+					<iframe src="https://www.google.com/maps?q=chennai&output=embed" width="100%" height="150" style="border:0;"></iframe>
+				</div>
+				<div class="btns">
+					<button class="btn" onclick="addCart()">🛒 Add to Cart</button>
+					<button class="btn" onclick="addCart()">📅 Booking Now</button>
+					
+				</div>
+			</div>
+		</div>
+	</div>
+	<script>
+	const halls = [{
+		name: "Royal Mandapam",
+		district: "Chennai",
+		address: "Anna Nagar, Chennai",
+		img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWPF-S4C5LcWULTnQYEUTmcU6x8wRae1_83g&s",
+		subs: ["https://www.marriagecolours.com/wp-content/uploads/2024/10/sree-varaaham-engagement-decor-walkway.jpg", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwdBpnJTWdW-IqYg-hbtNa6oLAq3Z2Pxq1bA&s", "https://images.unsplash.com/photo-1519167758481-83f550bb49b3"],
+		base: 150000,
+		capacity: "800 Guests",
+		parking: "200 Cars",
+		experience: 10
+	}, {
+		name: "Golden Palace",
+		district: "Coimbatore",
+		address: "RS Puram, Coimbatore",
+		img: "https://www.marriagecolours.com/wp-content/uploads/2024/10/mrc-city-wedding-chennai-name-board-1.jpg",
+		subs: ["https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7B7IDPsxD64gt-JOa3qfxhUe5RKOeK_ylXA&s", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSD-wdGtIjwUIEvhHjNuv6ZhlCT-o1P3qCjWg&s", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREuMQyKEi2M9cOx1JxZNSWOmU6JTMoKe1R3A&s"],
+		base: 180000,
+		capacity: "1000 Guests",
+		parking: "250 Cars",
+		experience: 12
+	}, {
+		name: "Emerald Hall",
+		district: "Madurai",
+		address: "KK Nagar, Madurai",
+		img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQNwMG-eFYZQfGdXgojyuwfO8A_gMH8_XMO9w&s",
+		subs: ["https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQjzHCqVeoc632gpOMxVzdKtuFC2NcZdYayPw&s", "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvRSap0L2U72uR-jeREPXwU8B2DhDb2WzG4w&s"],
+		base: 130000,
+		capacity: "700 Guests",
+		parking: "150 Cars",
+		experience: 8
+	}, {
+		name: "Crystal Convention",
+		district: "Trichy",
+		address: "Cantonment, Trichy",
+		img: "https://cdn0.weddingwire.in/vendor/5734/3_2/960/jpg/20241226-125441_15_415734-173796763928109.jpeg",
+		subs: ["https://content.jdmagicbox.com/v2/comp/chennai/t5/044pxx44.xx44.180310183015.s1t5/catalogue/s-a-marriage-hall-chennai-0as96foxue.jpg", "https://theweddinginc.com/wp-content/uploads/2020/05/SVV-Kalyana-Mandapam-Chennai.jpg", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIRCBuQkp2E08LtDgJAa8fK5D7woBXNyxhNQ&s"],
+		base: 200000,
+		capacity: "1200 Guests",
+		parking: "300 Cars",
+		experience: 15
+	}, {
+		name: "Silver Crown",
+		district: "Salem",
+		address: "Fairlands, Salem",
+		img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzSThL6cviK3QqNQQ_sfA3N16wZAmOvMesGQ&s",
+		subs: ["https://ramyashotels.com/wp-content/uploads/2021/09/banquet-hall-trichy.jpg", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPc4jm3-_G4V7Av8kgc0h2W57RnN27fzpZeA&s", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLwrsEcqpJi5iIr7QSOaYUUAG1SHyX6IX5ng&s"],
+		base: 140000,
+		capacity: "650 Guests",
+		parking: "120 Cars",
+		experience: 7
+	}, {
+		name: "Diamond Mahal",
+		district: "Erode",
+		address: "Perundurai Road, Erode",
+		img: "https://cdn0.weddingwire.in/vendor/9232/3_2/640/jpeg/whatsapp-image-2025-06-12-at-11-36-36-am_15_489232-174971720656962.jpeg",
+		subs: ["https://image.wedmegood.com/resized/720X/uploads/member/25108823/1735219676_IMG20241226185555.jpg?crop=16,0,2017,1135", "https://image.wedmegood.com/resized/720X/uploads/member/1242511/1590754712_Screenshot_from_2020_05_29_17_42_36.png", "https://image.wedmegood.com/resized/720X/uploads/member/25528459/1739888468_Darbar_Hall__15_.JPG?crop=9,151,2029,1141"],
+		base: 125000,
+		capacity: "600 Guests",
+		parking: "100 Cars",
+		experience: 6
+	}, {
+		name: "Grand Lotus",
+		district: "Tirunelveli",
+		address: "Palayamkottai, Tirunelveli",
+		img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYWdxFhk77qNY2L0B1SwBg615w1UMPl5rchA&s",
+		subs: ["https://www.thelalit.com/wp-content/uploads/2024/11/majestic-mumbai-.jpg", "https://image.wedmegood.com/resized/720X/uploads/member/25528459/1739888468_Darbar_Hall__15_.JPG?crop=9,151,2029,1141", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTXQFnIiVUc1yZMd8dVPTpoEai4ZHlDVU5Rag&s"],
+		base: 160000,
+		capacity: "900 Guests",
+		parking: "180 Cars",
+		experience: 9
+	}, {
+		name: "Pearl Auditorium",
+		district: "Vellore",
+		address: "Katpadi, Vellore",
+		img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQenlmha96HECOPmKD91xCePE-H-n3lOVeC-g&s",
+		subs: ["https://mohanamahal.in/wp-content/uploads/2023/03/best-wedding-hall-in-chennai-velachery-kelambakkam.jpeg","https://www.oberoihotels.com/-/media/oberoi-hotel/events-global/event_banner1920x980.jpg","https://gayatrivihar.in/wp-content/uploads/2025/02/portfolio-image-1024x683.jpg"],
+		base: 145000,
+		capacity: "750 Guests",
+		parking: "140 Cars",
+		experience: 8
+	}, {
+		name: "Majestic Arena",
+		district: "Thanjavur",
+		address: "Medical College Road, Thanjavur",
+		img: "https://images.venuebookingz.com/33071-1703851461-wm-poonam2.jpg",
+		subs: ["https://media.weddingz.in/images/8c3b87e487efef55e2c3301c32fd895d/best-wedding-reception-halls-in-panvel-for-an-ecstatic-celebration.jpg", "https://woodroseclub.com/wp-content/uploads/2024/03/image-60.png", "https://www.wdesignhub.com/wp-content/uploads/2021/04/Banquet-Hall-Designing-7.jpg"],
+		base: 175000,
+		capacity: "950 Guests",
+		parking: "210 Cars",
+		experience: 11
+	}, {
+		name: "Elite Celebration Hall",
+		district: "Puducherry",
+		address: "White Town, Puducherry",
+		img: "https://lh3.googleusercontent.com/Sz21gLJ3nYAqN4QVNtH6ncKnTwew3aF0dxiZBzw2culWMCuJDA3LQsaQkQ8325gbZF95XJg5FYuzIXNWZeV--dEJ=w488-h323-n-l80-e31",
+		subs: ["https://woodroseclub.com/wp-content/uploads/2024/05/exceptional-banquet-lawn-images.webp", "https://images.squarespace-cdn.com/content/v1/5f152ec422af2a37ad8d4da4/dc8888ec-266a-43b5-bd04-fc471bce9438/DSC04284+edit.jpg", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6zM2yFWh8IEyRXssFljnF_kDHcyKfODOSkw&s"],
+		base: 155000,
+		capacity: "850 Guests",
+		parking: "170 Cars",
+		experience: 9
+	}];
+	hallGrid.innerHTML = halls.map((h, i) => `
+<div class="hall" onclick="openHall(${i})">
+ <img src="${h.img}">
+ <div class="info">
+  <h3><i class="fa fa-building"></i> ${h.name}</h3>
+  <p><i class="fa fa-location-dot"></i> ${h.district}</p>
+  <div class="price"><i class="fa fa-indian-rupee-sign"></i> ${h.base}/day</div>
+ </div>
+</div>`).join("");
+	let current, basePrice;
+
+	function openHall(i) {
+		current = halls[i];
+		basePrice = current.base;
+		popup.style.display = "flex";
+		mainImg.src = current.img;
+		hallName.innerText = current.name;
+		district.innerText = current.district;
+		address.innerText = current.address;
+		capacity.innerText = current.capacity;
+		parking.innerText = current.parking;
+		experience.innerText = current.experience;
+		ratingPercent.innerText = 80;
+		subImgs.innerHTML = current.subs.map(s => `<img src="${s}" onclick="mainImg.src='${s}'">`).join("");
+		calc();
+	}
+
+	function calc() {
+		let totalVal = (basePrice * Number(days.value)) + Number(ac.value);
+		total.innerText = totalVal;
+	}
+
+	function rate(n) {
+		document.querySelectorAll("#rating span").forEach((s, i) => {
+			s.classList.toggle("active", i < n);
+		});
+		ratingPercent.innerText = n * 20;
+	}
+
+	function addCart() {
+		let cart = JSON.parse(localStorage.getItem("cart")) || [];
+		cart.push({
+			category: "Hall",
+			name: current.name,
+			district: current.district,
+			image: current.img, // ⭐ இதுதான் முக்கியம்
+			total: Number(total.innerText)
+		});
+		localStorage.setItem("cart", JSON.stringify(cart));
+		updateCartCount();
+		location.href = "cart.html";
+	}
+
+	function book() {
+		location.href = "booking.html";
+	}
+	/* NAVBAR JS */
+	function toggleServices() {
+		services.style.display = services.style.display === "block" ? "none" : "block";
+	}
+
+	function go(p) {
+		location.href = p
+	}
+
+	function updateCartCount() {
+		let cart = JSON.parse(localStorage.getItem("cart")) || [];
+		cartCount.innerText = cart.length;
+	}
+	updateCartCount();
+	let cart = JSON.parse(localStorage.getItem("cart")) || [];
+	let grandTotal = 0;
+	cart.forEach(item => {
+		grandTotal += Number(item.total) || 0;
+	});
+	document.getElementById("grandTotal").innerText = grandTotal;
+	</script>
+	<script>
+	function bookHall(name, price) {
+	localStorage.setItem("hallName", name);
+	localStorage.setItem("hallPrice", price);
+	window.location.href = "cart.html";
+}
+</script>
+</body>
+
+</html>
